@@ -5,9 +5,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 
 import java.net.URL;
@@ -15,6 +13,8 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class FuggohidController implements Initializable {
+    public RadioButton elotti_RadioButton, utani_RadioButton;
+    public ToggleGroup hidakSzama;
     ArrayList<Fuggohid> hidak = new ArrayList<>();
 
     public TextField hidakSzama_TextField, hely_Textfield, orszag_Textfield, hossz_Textfield, ev_Textfield;
@@ -43,6 +43,30 @@ public class FuggohidController implements Initializable {
     }
 
     public void handleRadioButtons(ActionEvent actionEvent) {
+        if(elotti_RadioButton.isSelected()){
+            ObservableList<String> listviewData = FXCollections.observableArrayList();
+
+            for (Fuggohid fuggohid : hidak) {
+                if(fuggohid.getEv() < 2000){
+                    listviewData.add(fuggohid.getHid());
+                }
+            }
+
+            hidakSzama_TextField.setText(String.valueOf(listviewData.size()));
+            listview.setItems(listviewData);
+        }
+        else{
+            ObservableList<String> listviewData = FXCollections.observableArrayList();
+
+            for (Fuggohid fuggohid : hidak) {
+                if(fuggohid.getEv() >= 2000){
+                    listviewData.add(fuggohid.getHid());
+                }
+            }
+
+            hidakSzama_TextField.setText(String.valueOf(listviewData.size()));
+            listview.setItems(listviewData);
+        }
     }
 
     @Override
@@ -57,6 +81,7 @@ public class FuggohidController implements Initializable {
             listviewData.add(fuggohid.getHid());
         }
 
+        hidakSzama_TextField.setText(String.valueOf(listviewData.size()));
         listview.setItems(listviewData);
     }
 }

@@ -27,7 +27,7 @@
                             </VBox.margin>
                             <children>
                                 <Label prefHeight="17.0" prefWidth="128.0" text="Hidak száma" />
-                                <VBox fx:id="hidakSzama_VBox" alignment="CENTER_LEFT" disable="true" prefHeight="118.0" prefWidth="225.0" style="-fx-border-color: rgb(210, 210, 210); -fx-border-style: solid; -fx-border-image-width: 1px;">
+                                <VBox fx:id="hidakSzama_VBox" alignment="CENTER_LEFT" prefHeight="118.0" prefWidth="225.0" style="-fx-border-color: rgb(210, 210, 210); -fx-border-style: solid; -fx-border-image-width: 1px;">
                                     <children>
                                         <RadioButton fx:id="elotti_RadioButton" mnemonicParsing="false" onAction="#handleRadioButtons" text="2000 előtt épült">
                                             <VBox.margin>
